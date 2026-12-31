@@ -1,0 +1,9 @@
+{
+  "name": "soulstore-website",
+  "private": true,
+  "scripts": {
+    "prices": "node tools/build-prices.js",
+    "dev": "npx wrangler pages dev public",
+    "deploy": "npm run prices && npx wrangler pages deploy public --project-name soulstore-web"
+  }
+}
