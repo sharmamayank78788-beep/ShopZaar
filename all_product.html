@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(!("PageRevealEvent" in window))document.documentElement.className+=" sm-fade"</script>
+<script src="api-cache.js?v=1"></script>
+<link rel="preconnect" href="https://mxsmsjkmjhcjsoqjiwri.supabase.co" crossorigin>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18562835434">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18562835434');
+</script>
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>All Products | Clothing Store</title>
+    <link rel="icon" type="image/png" href="images/products/favicon.png">
+    <link rel="apple-touch-icon" href="images/products/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=20261111b">
+    <link rel="stylesheet" href="all_product.css">
+    <link rel="stylesheet" href="product-blocks.css?v=2">
+    <link rel="stylesheet" href="listing-app.css?v=18">
+
+<!-- Order matters: library -> client -> page logic -->
+    <script src="vendor/supabase.js?v=2.120.1" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="auth-local.js?v=20261220a" defer></script>
+    <script src="auth-ui.js" defer></script>
+
+<script src="added-products.js?v=20270101d" defer></script>
+<script src="size-rules.js?v=20270101d" defer></script>
+    <script src="product-families.js?v=20261112" defer></script>
+    <script src="all_product.js?v=20261231b" defer></script>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const dept = (params.get("dept") || "men").toLowerCase();
+  const groups = {
+    men: [
+      ["", "All"], ["all-topwear", "Topwear"], ["tshirts", "T-Shirts"],
+      ["shirts", "Shirts"], ["polos", "Polos"], ["winterwear", "Winterwear"],
+      ["outerwear", "Outerwear"], ["all-bottomwear", "Bottomwear"],
+      ["jeans", "Jeans"], ["pants", "Pants"], ["joggers", "Joggers"], ["shorts", "Shorts"]
+    ],
+    shoes: [
+      ["", "All"], ["sneakers", "Sneakers"], ["loafers", "Loafers"], ["sandals", "Sandals"],
+      ["slides", "Slides"], ["boots", "Boots"]
+    ],
+    electronics: [
+      ["", "All"], ["mobiles", "Mobiles"], ["watches", "Watches"], ["smartwatches", "Smartwatches"],
+      ["earbuds", "Earbuds"], ["headphones", "Headphones"], ["powerbanks", "Power Banks"], ["keyboards", "Keyboards"]
+    ]
+  };
+  const list = document.getElementById("quick-category-list");
+  if (!list) return;
+  const current = (params.get("category") || "").toLowerCase();
+  const items = groups[dept] || groups.men;
+  items.forEach(([slug, label]) => {
+    const a = document.createElement("a");
+    a.className = "quick-category-chip" + (slug === current ? " is-active" : "");
+    a.textContent = label;
+    const next = new URLSearchParams();
+    if (dept) next.set("dept", dept);
+    if (slug) next.set("category", slug);
+    if (params.get("search")) next.set("search", params.get("search"));
+    if (params.get("trending") === "1") next.set("trending", "1");
+    a.href = "all_product.html" + (next.toString() ? "?" + next.toString() : "");
+    list.appendChild(a);
+  });
+})();
+</script>
+
+    <script src="product-blocks.js?v=2" defer></script>
+    <script src="listing-app.js?v=20261231c" defer></script>
+
+
+
+<style>
+.souled-header {
+    width: 100%;
+    height: 64px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.souled-header-inner {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(360px, 1fr) 120px minmax(390px, 1fr);
+    align-items: center;
+    padding: 0 32px;
+    position: relative;
+}
+
+/* LEFT SIDE */
+
+.souled-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    min-width: 0;
+}
+
+.souled-menu-toggle {
+    width: 25px;
+    height: 34px;
+    border: 0;
+    padding: 7px 1px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.souled-menu-toggle span {
+    width: 19px;
+    height: 1.5px;
+    background: #999;
+    display: block;
+}
+
+.souled-main-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    height: 64px;
+}
+
+.souled-main-nav a {
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    color: #303030;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: .2px;
+    white-space: nowrap;
+}
+
+.souled-main-nav a.active::after {
+    content: "";
+    height: 2px;
+    background: #f32635;
+    position: absolute;
+    bottom: 14px;
+    left: -10px;
+    right: -10px;
+}
+
+.souled-main-nav a:hover {
+    color: #e92332;
+}
+
+/* CENTER LOGO */
+
+.souled-logo {
+    justify-self: center;
+    width: 82px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #f32635;
+    text-decoration: none;
+    line-height: .8;
+    transform: rotate(-3deg);
+}
+
+.souled-logo::before {
+    content: "";
+    position: absolute;
+    inset: 7px 5px 3px;
+    border: 2px solid #f32635;
+    border-radius: 12px 12px 9px 9px;
+    transform: rotate(3deg);
+}
+
+.souled-logo-the {
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    z-index: 1;
+    background: #f32635;
+    color: white;
+    padding: 2px 4px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.souled-logo-name {
+    z-index: 1;
+    color: #f32635;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: .78;
+    font-weight: 900;
+    text-align: center;
+    text-shadow: .3px .3px #fff;
+}
+
+/* RIGHT SIDE */
+
+.souled-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+}
+
+/* SEARCH */
+
+.souled-search {
+    width: clamp(230px, 22vw, 280px);
+    height: 41px;
+    border: 1px solid #333;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px 0 15px;
+    gap: 8px;
+    background: #fff;
+}
+
+.souled-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: 400 12px Inter, Arial, sans-serif;
+    color: #333;
+}
+
+.souled-search input::placeholder {
+    color: #888;
+    opacity: 1;
+}
+
+.souled-search button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.souled-search svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #252525;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.souled-mic svg {
+    width: 18px;
+    height: 22px;
+    stroke: #59636d;
+    stroke-width: 2;
+}
+
+/* ACCOUNT, WISHLIST, CART */
+
+.souled-actions {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.souled-icon-link {
+    width: 27px;
+    height: 34px;
+    color: #30343a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-decoration: none;
+}
+
+.souled-icon-link svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* CART COUNT */
+
+.souled-cart-count {
+    position: absolute;
+    top: -2px;
+    right: -8px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f32635;
+    color: #fff;
+    font: 700 10px Arial, sans-serif;
+}
+
+/* ================ TABLET ================ */
+
+@media (max-width: 900px) {
+    .souled-header-inner {
+        grid-template-columns: 1fr 80px 1fr;
+        padding: 0 18px;
+    }
+
+    .souled-left {
+        gap: 18px;
+    }
+
+    .souled-main-nav {
+        gap: 16px;
+    }
+
+    .souled-main-nav a {
+        font-size: 14px;
+    }
+
+    .souled-right {
+        gap: 13px;
+    }
+
+    .souled-search {
+        width: 215px;
+    }
+
+    .souled-actions {
+        gap: 13px;
+    }
+}
+
+/* ================ MOBILE ================ */
+
+@media (max-width: 650px) {
+    .souled-header {
+        height: auto;
+        min-height: 60px;
+    }
+
+    .souled-header-inner {
+        min-height: 60px;
+        height: auto;
+        grid-template-columns: 1fr auto;
+        padding: 7px 13px;
+        gap: 8px;
+    }
+
+    .souled-left {
+        gap: 12px;
+    }
+
+    .souled-main-nav {
+        height: 42px;
+        gap: 13px;
+    }
+
+    .souled-main-nav a {
+        height: 42px;
+        font-size: 12px;
+    }
+
+    .souled-main-nav a.active::after {
+        bottom: 2px;
+    }
+
+    .souled-logo {
+        display: none;
+    }
+
+    .souled-right {
+        gap: 10px;
+        display: contents;
+    }
+
+    .souled-actions {
+        gap: 12px;
+    }
+
+    .souled-search {
+        order: 2;
+        width: 100%;
+        grid-column: 1 / -1;
+        height: 38px;
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 390px) {
+    .souled-main-nav {
+        gap: 9px;
+    }
+
+    .souled-main-nav a {
+        font-size: 11px;
+    }
+
+    .souled-actions {
+        gap: 8px;
+    }
+}
+
+
+
+
+/* Mobile screen changes only */
+@media (max-width: 650px) {
+    .ref-category-links {
+        display: none !important;
+    }
+
+    #new-arrivals {
+        display: none !important;
+    }
+}
+
+/* Hide catalog summary and toolbar on mobile only */
+@media (max-width: 650px) {
+    #catalog-summary,
+    .catalog-toolbar {
+        display: none !important;
+    }
+}
+
+/* Hide breadcrumb/navigation section on mobile */
+@media (max-width: 650px) {
+    .breadcrumb,
+    .breadcrumbs,
+    .catalog-breadcrumb,
+    .page-breadcrumb {
+        display: none !important;
+    }
+}
+
+
+@media (max-width: 650px) {
+    .catalog-page h1,
+    .catalog-page h2,
+    #catalog-title,
+    .catalog-heading {
+        display: none !important;
+    }
+}
+
+
+@media (max-width: 650px) {
+    #dept-chips {
+        display: none !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+    <link rel="stylesheet" href="shared-navbar.css">
+    <link rel="stylesheet" href="shared-buttons.css?v=20261111b">
+    <script src="shared-navbar.js" defer></script>
+<link rel="stylesheet" href="footer-bottom-fix.css">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if(location.protocol!=="file:"){var m=document.createElement("link");m.rel="manifest";m.href="manifest.webmanifest";document.head.appendChild(m)}</script>
+<link rel="stylesheet" href="app-header.css?v=3">
+<script src="app-header.js?v=2" defer></script>
+<link rel="stylesheet" href="mobile-app.css?v=20261230a">
+<script src="mobile-app.js?v=20261230i" defer></script>
+
+<link rel="stylesheet" href="app-smooth.css?v=20270101f">
+<script src="app-smooth.js?v=20270101e" defer></script>
+</head>
+<body>
+<!-- ================= NAVBAR ================= -->
+<!-- NAVBAR -->
+<header class="bh">
+  <button type="button" class="bh-menu" id="bh-menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="bh-logo" href="index.html" aria-label="ShopZaar home"><svg class="bh-ghost" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="sz-bh-ghost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".55" stop-color="#e0245e"/><stop offset="1" stop-color="#8e1565"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#sz-bh-ghost)"/><path d="M24 24v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M17 22h30l3 26a5 5 0 0 1-5 6H19a5 5 0 0 1-5-6z" fill="#fff"/><path d="M25 30h14L25 45h14" fill="none" stroke="url(#sz-bh-ghost)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bh-logo-t"><b>Shop<span style="color:#e0245e">Zaar</span></b><i></i></span></a>
+  <form class="bh-search" id="searchForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"></circle><path d="m16 16 5 5"></path></svg><input id="search-input" type="search" placeholder="Search products, brands..." aria-label="Search products" enterkeyhint="search" autocomplete="off"></form>
+  <div class="bh-end">
+    <a class="bh-ico" href="favourites.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span class="bh-badge bh-wish-badge" hidden>0</span></a>
+    <a class="bh-ico" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.4L22 8H5"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="bh-badge bh-cart-badge" hidden>0</span></a>
+    <a class="bh-ico" id="bh-acct" href="signin.html?next=profile.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+  </div>
+</header>
+<div class="bh-dbg" id="bh-dbg" hidden></div>
+<aside class="bh-drawer" id="bh-drawer" aria-hidden="true" aria-label="Menu">
+  <header><b>Menu</b><button type="button" id="bh-dclose" aria-label="Close menu">&times;</button></header>
+  <nav>
+    <a href="index.html">Home</a><a href="categories.html">Categories</a><a href="all_product.html?dept=men">Men</a><a href="sneakers.html">Sneakers</a>
+    <a href="all_product.html?dept=electronics">Electronics</a><a href="special-offer.html">Special Offers</a><a href="doomsday.html">Doomsday Vault</a>
+    <a href="orders.html">My Orders</a><a href="favourites.html">Favourites</a><a href="profile.html">Profile</a><a href="cart.html">Cart</a>
+  </nav>
+</aside>
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+        <div class="drawer-top">
+            <button class="close-drawer" id="closeDrawer" aria-label="Close menu">&times;</button>
+        </div>
+
+        <div class="cashback-banner">Earn 10% Cashback on Every App Order</div>
+
+        <nav class="drawer-tabs">
+ 
+            <a href="all_product.html?dept=men">MEN</a>
+
+        </nav>
+
+        <div class="drawer-content">
+            <h3>Categories</h3>
+            <div class="category-grid">
+                <a href="all_product.html?category=shirts"><div class="category-tile">👔</div>Shirts</a>
+                <a href="all_product.html?category=tshirts"><div class="category-tile">👕</div>T-Shirts</a>
+                <a href="all_product.html?category=polos"><div class="category-tile">👕</div>Polos</a>
+                <a href="all_product.html?category=jeans"><div class="category-tile">👖</div>Jeans</a>
+                <a href="all_product.html?category=joggers"><div class="category-tile">👖</div>Joggers</a>
+                <a href="all_product.html?category=shorts"><div class="category-tile">🩳</div>Shorts</a>
+                <a href="all_product.html?category=outerwear"><div class="category-tile">🧥</div>Outerwear</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= CATALOG ================= -->
+    <main class="catalog-page">
+        <nav class="quick-category-strip" id="quick-category-strip" aria-label="Shop by category">
+            <div class="quick-category-heading">Shop by category</div>
+            <div class="quick-category-list" id="quick-category-list"></div>
+        </nav>
+
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>All Products</span>
+        </div>
+
+        <h1 id="catalog-title">All Products</h1>
+        <p id="catalog-summary" class="catalog-summary" aria-live="polite">Loading products...</p>
+
+        <div class="product-filters dept-chips" id="dept-chips" aria-label="Departments">
+            <button type="button" class="filter-btn active" data-dept="">All</button>
+              <button type="button" class="filter-btn" data-dept="men">Men</button>
+        </div>
+
+        <div class="catalog-toolbar">
+            <div class="product-filters" id="filter-chips">
+                <button type="button" class="filter-btn active" data-filter="">All</button>
+                <button type="button" class="filter-btn" data-filter="marvel">Marvel</button>
+                <button type="button" class="filter-btn" data-filter="pants">Pants</button>
+                <button type="button" class="filter-btn" data-filter="polos">Polos</button>
+                <button type="button" class="filter-btn" data-filter="linen">Linen</button>
+            </div>
+
+            <label class="sort-box">
+                Sort by
+                <select id="sort-select">
+                    <option value="newest">Newest first</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="discount">Discount: High to Low</option>
+                    <option value="name">Name A-Z</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="product-grid" id="catalog-grid"></div>
+</main>
+
+    
+    
+
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <h4>THE STORE</h4>
+                <p>Fashion, footwear and gadgets in one place.</p>
+            </div>
+            <div>
+                <h4>Shop</h4>
+                <a href="all_product.html?trending=1">Trending</a>
+                <a href="all_product.html?dept=men">Men</a>
+
+            </div>
+            <div>
+                <h4>My Account</h4>
+                <a href="profile.html">My Account</a>
+                <a href="orders.html">My Orders</a>
+                <a href="favourites.html">Favourites</a>
+                <a href="cart.html">Cart</a>
+                <a href="signin.html">Login / Sign up</a>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; 2026 THE STORE. All rights reserved.</p>
+    </footer>
+</body>
+</html>

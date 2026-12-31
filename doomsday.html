@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(!("PageRevealEvent" in window))document.documentElement.className+=" sm-fade"</script>
+<script src="api-cache.js?v=1"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18562835434">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18562835434');
+</script>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Avengers Doomsday | The Souled Store</title>
+<link rel="icon" type="image/png" href="images/products/favicon.png">
+<link rel="apple-touch-icon" href="images/products/apple-touch-icon.png">
+<script src="script.js" defer></script>
+
+<style>
+:root{
+  --bg:#0c100e;
+  --panel:#080b09;
+  --green:#8be77d;
+  --lime:#d8ff00;
+  --muted:#aab3ad;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:#f7f7f2;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+/* HEADER */
+
+.site-header{
+  height:70px;
+  padding:0 3.2%;
+  display:grid;
+  grid-template-columns:1fr 150px 1fr;
+  align-items:center;
+  gap:18px;
+  background:#071d12;
+  border-bottom:1px solid #173322;
+  position:relative;
+  z-index:2;
+}
+
+.back-link{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  width:max-content;
+  font-size:16px;
+  font-weight:700;
+}
+
+.back-arrow{
+  font-size:30px;
+  font-weight:300;
+}
+
+.brand{
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.brand img{
+  width:78px;
+  height:60px;
+  object-fit:contain;
+}
+
+.header-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:26px;
+}
+
+.search{
+  width:min(280px,30vw);
+  height:40px;
+  padding:0 13px;
+  border:1px solid #294536;
+  border-radius:25px;
+  background:#06150e;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.search input{
+  width:100%;
+  min-width:0;
+  color:#fff;
+  background:transparent;
+  border:0;
+  outline:0;
+  font-size:12px;
+}
+
+.search input::placeholder{color:var(--muted)}
+
+.search button{
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:21px;
+  cursor:pointer;
+}
+
+.header-icon{
+  position:relative;
+  font-size:27px;
+  line-height:1;
+  white-space:nowrap;
+}
+
+.count{
+  position:absolute;
+  top:-9px;
+  right:-10px;
+  min-width:18px;
+  height:18px;
+  padding:0 4px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#f12636;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* HERO BANNER */
+
+.hero{
+  width:100%;
+  background:#000;
+  line-height:0;
+}
+
+.hero img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* DOOMSDAY VAULT */
+
+.vault-area{
+  padding:40px 2.8% 70px;
+  background:
+    radial-gradient(
+      ellipse at 78% 8%,
+      rgba(47,103,65,.38),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 50% 70%,
+      rgba(25,49,33,.22),
+      transparent 55%
+    ),
+    #101311;
+}
+
+.promo-strip{
+  width:100%;
+  display:block;
+  height:auto;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:42px;
+  box-shadow:0 0 15px rgba(0,255,46,.22);
+}
+
+.vault-title{
+  font-size:clamp(27px,3vw,38px);
+  font-weight:900;
+  letter-spacing:.5px;
+  margin:0 0 25px;
+  text-transform:uppercase;
+}
+
+/* CATEGORY TABS */
+
+.category-tabs{
+  display:flex;
+  align-items:center;
+  gap:37px;
+  min-height:42px;
+  border-bottom:1px solid #334038;
+  margin-bottom:32px;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+}
+
+.category-tabs::-webkit-scrollbar{display:none}
+
+.category-tab{
+  border:0;
+  background:transparent;
+  color:#8e9891;
+  padding:0 0 12px;
+  font-size:13px;
+  letter-spacing:1px;
+  cursor:pointer;
+  position:relative;
+  flex:0 0 auto;
+}
+
+.category-tab.active{
+  color:var(--green);
+  font-weight:700;
+}
+
+.category-tab.active:after{
+  content:"";
+  height:2px;
+  background:var(--green);
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  right:0;
+}
+
+/* PRODUCT GRID */
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+
+.product-card{
+  position:relative;
+  min-width:0;
+  background:var(--panel);
+  overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  cursor:pointer;
+}
+
+.product-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 28px #0008;
+}
+
+.product-image-wrap{
+  width:100%;
+  aspect-ratio:.72;
+  background:linear-gradient(145deg,#17271d,#080b09);
+  overflow:hidden;
+  position:relative;
+}
+
+.product-image{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+
+.image-fallback{
+  display:none;
+  position:absolute;
+  inset:0;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  background:radial-gradient(circle at 50% 35%,#31533a,#0b100c 70%);
+  color:#e9f3e9;
+}
+
+.image-fallback strong{
+  font-size:clamp(22px,3vw,38px);
+  letter-spacing:2px;
+}
+
+.image-fallback span{
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:9px;
+  color:#a6c5a8;
+}
+
+.product-heart{
+  position:absolute;
+  top:15px;
+  right:14px;
+  border:0;
+  background:rgba(0,0,0,.45);
+  color:white;
+  font-size:24px;
+  cursor:pointer;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  z-index:1;
+}
+
+.product-info{
+  padding:13px 10px 16px;
+}
+
+.product-name{
+  font-size:14px;
+  font-weight:700;
+  line-height:1.35;
+}
+
+.product-price{
+  margin-top:7px;
+  font-size:13px;
+  color:#c7cec9;
+}
+
+.product-card[hidden]{display:none}
+
+/* LOAD MORE */
+
+.more-products{
+  display:block;
+  margin:35px auto 0;
+  padding:13px 30px;
+  border:1px solid #9bea42;
+  background:var(--lime);
+  color:#080b08;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+.empty-state{
+  display:none;
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+
+  .vault-area{
+    padding-left:20px;
+    padding-right:20px;
+  }
+
+  .category-tabs{gap:25px}
+}
+
+@media(max-width:600px){
+
+  .site-header{
+    min-height:64px;
+    height:auto;
+    padding:7px 12px;
+    grid-template-columns:1fr 60px 1fr;
+    gap:7px;
+  }
+
+  .back-link{
+    gap:6px;
+    font-size:10px;
+  }
+
+  .back-arrow{font-size:22px}
+
+  .brand img{
+    width:58px;
+    height:46px;
+  }
+
+  .header-actions{gap:11px}
+
+  .search{
+    width:28px;
+    height:32px;
+    padding:0;
+    border:0;
+    background:transparent;
+  }
+
+  .search input{display:none}
+  .search button{font-size:21px}
+  .header-icon{font-size:20px}
+
+  .vault-area{
+    padding:24px 14px 45px;
+  }
+
+  .promo-strip{
+    border-radius:11px;
+    margin-bottom:29px;
+  }
+
+  .vault-title{
+    font-size:25px;
+    margin-bottom:19px;
+  }
+
+  .category-tabs{
+    gap:23px;
+    margin-bottom:20px;
+  }
+
+  .category-tab{font-size:11px}
+
+  .product-grid{gap:10px}
+
+  .product-heart{
+    top:8px;
+    right:7px;
+    font-size:20px;
+  }
+
+  .product-info{padding:9px 7px}
+  .product-name{font-size:12px}
+}
+
+
+.souled-main-nav.show {
+    display: flex;
+}
+
+@media (max-width: 700px) {
+    .souled-main-nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+        background: white;
+        z-index: 1000;
+    }
+
+    .souled-main-nav.show {
+        display: flex;
+    }
+
+    .souled-main-nav a {
+        color: #111;
+        padding: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+/* Doomsday character emblem */
+.doom-title-lockup{display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto 24px}.doom-title-lockup .vault-title{margin:0}.doom-character-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#1e3928,#07110b 72%);border:1px solid #527b5b;box-shadow:0 0 22px rgba(139,231,125,.18)}.doom-character-icon svg{width:44px;height:44px;display:block}.doom-character-fab{position:fixed;right:22px;bottom:22px;z-index:20;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#101d14;border:2px solid #8be77d;box-shadow:0 6px 22px #0008}.doom-character-fab svg{width:38px;height:38px}@media(max-width:600px){.doom-title-lockup{gap:9px}.doom-character-icon{width:44px;height:44px}.doom-character-icon svg{width:36px;height:36px}.doom-title-lockup .vault-title{font-size:clamp(20px,6vw,30px)}}
+/* Matching dark footer */
+.site-footer{background:#050a07;color:#f5f7f2;padding:44px 5% 18px;border-top:1px solid #24422d}.footer-grid{max-width:1240px;margin:0 auto 28px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.footer-grid h4{font-size:13px;letter-spacing:1.5px;margin:0 0 16px;color:#d8ff00}.footer-grid p{max-width:290px;color:#aab3ad;line-height:1.7;font-size:14px}.footer-grid a{display:block;width:max-content;color:#c4cec6;font-size:14px;margin:10px 0}.footer-grid a:hover{color:#d8ff00}.footer-copy{max-width:1240px;margin:0 auto;border-top:1px solid #26372b;padding-top:16px;color:#819087;text-align:center;font-size:12px}@media(max-width:650px){.footer-grid{grid-template-columns:1fr 1fr;gap:20px}.footer-grid>div:first-child{grid-column:1/-1}}
+
+</style>
+<style>
+/* Supplied animated Souled Store navbar logo and floating Doomsday shortcut */
+.brand{display:flex;align-items:center;justify-content:center;min-width:100px}
+.brand img{display:block;width:100px;height:50px;object-fit:contain}
+.doom-widget{position:fixed;right:20px;bottom:22px;z-index:9999;width:76px;height:76px;display:grid;place-items:center;animation:doom-float 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.doom-widget>a{width:66px;height:66px;display:grid;place-items:center;border-radius:50%;background:#101d14;border:2px solid #8be77d;box-shadow:0 0 0 5px rgba(139,231,125,.12),0 0 24px rgba(139,231,125,.3);overflow:hidden}
+.doom-widget img{width:100%;height:100%;object-fit:contain;display:block}
+.doom-widget .doom-close{position:absolute;right:-2px;top:-3px;width:22px;height:22px;border:0;border-radius:50%;background:#111;color:#fff;font-size:16px;line-height:20px;cursor:pointer}
+@keyframes doom-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.doom-widget{animation:none}}
+@media(max-width:520px){.doom-widget{right:12px;bottom:14px;width:64px;height:64px}.doom-widget>a{width:56px;height:56px}.brand img{width:82px;height:46px}}
+</style>
+    <link rel="stylesheet" href="shared-navbar.css">
+<link rel="stylesheet" href="shared-buttons.css?v=20261111b">
+<script src="shared-navbar.js" defer></script>
+<link rel="stylesheet" href="footer-bottom-fix.css">
+<style>
+.site-header{grid-template-columns:1fr 150px 1fr}
+.doom-menu-toggle{width:38px;height:38px;padding:7px 3px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer}
+.doom-menu-toggle span{display:block;width:29px;height:2px;background:#f4fff6;border-radius:2px;transition:transform .2s,opacity .2s}
+.doom-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(8px) rotate(45deg)}
+.doom-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.doom-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-8px) rotate(-45deg)}
+.doom-menu-panel{display:none;position:absolute;top:70px;left:0;right:0;z-index:1500;background:#07170e;border:1px solid #244b30;box-shadow:0 12px 25px #0009;padding:12px 4%;flex-direction:column}
+.doom-menu-panel.open{display:flex}
+.doom-menu-panel a{color:#eaffed;text-decoration:none;padding:14px 8px;border-bottom:1px solid #1d3926;font-weight:700}
+.doom-menu-panel a:last-child{border-bottom:0}
+@media(max-width:650px){.site-header{grid-template-columns:1fr 90px 1fr;padding:0 12px}.doom-menu-panel{top:70px}}
+
+/* Shared storefront header + refined Doomsday catalogue cards */
+.ref-navbar{position:sticky;top:0;z-index:10000}
+.ref-navbar .ref-nav-drawer{z-index:10001}
+.vault-area{padding-bottom:38px}
+.product-grid{gap:18px}
+.product-card{border:1px solid rgba(255,255,255,.075);border-radius:12px;background:#090d0a;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+.product-card:hover{border-color:rgba(139,231,125,.35);box-shadow:0 12px 28px rgba(0,0,0,.32)}
+.product-image-wrap{aspect-ratio: .78;background:#f3f3f3}
+.product-image{object-fit:cover;transition:transform .35s ease}
+.product-card:hover .product-image{transform:scale(1.025)}
+.product-info{padding:13px 13px 15px;min-height:76px}
+.product-name{font-size:clamp(13px,1.15vw,15px);line-height:1.4;letter-spacing:.05px}
+.product-price{margin-top:6px;font-size:14px;font-weight:700;color:#d8ff00;letter-spacing:.15px}
+.product-heart{width:38px;height:38px;top:12px;right:12px;background:rgba(5,10,7,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+@media(max-width:900px){.product-grid{gap:14px}}
+@media(max-width:600px){
+  .vault-area{padding:22px 12px 30px}
+  .product-grid{gap:11px}
+  .product-image-wrap{aspect-ratio:.76}
+  .product-info{padding:9px 9px 12px;min-height:68px}
+  .product-name{font-size:12px;line-height:1.35}
+  .product-price{font-size:12px;margin-top:5px}
+  .product-heart{width:33px;height:33px;top:8px;right:8px;font-size:20px}
+}
+@media(max-width:360px){.product-grid{gap:8px}.product-info{padding:8px 7px}.product-name{font-size:11px}}
+</style>
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if(location.protocol!=="file:"){var m=document.createElement("link");m.rel="manifest";m.href="manifest.webmanifest";document.head.appendChild(m)}</script>
+<link rel="stylesheet" href="app-header.css?v=3">
+<script src="app-header.js?v=2" defer></script>
+<link rel="stylesheet" href="mobile-app.css?v=20261230a">
+<script src="mobile-app.js?v=20261230i" defer></script>
+<link rel="stylesheet" href="app-smooth.css?v=20270101f">
+<script src="app-smooth.js?v=20270101e" defer></script>
+</head>
+
+<body>
+
+<header class="bh">
+  <button type="button" class="bh-menu" id="bh-menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="bh-logo" href="index.html" aria-label="ShopZaar home"><svg class="bh-ghost" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="sz-bh-ghost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".55" stop-color="#e0245e"/><stop offset="1" stop-color="#8e1565"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#sz-bh-ghost)"/><path d="M24 24v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M17 22h30l3 26a5 5 0 0 1-5 6H19a5 5 0 0 1-5-6z" fill="#fff"/><path d="M25 30h14L25 45h14" fill="none" stroke="url(#sz-bh-ghost)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bh-logo-t"><b>Shop<span style="color:#e0245e">Zaar</span></b><i></i></span></a>
+  <form class="bh-search" id="searchForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"></circle><path d="m16 16 5 5"></path></svg><input id="search-input" type="search" placeholder="Search products, brands..." aria-label="Search products" enterkeyhint="search" autocomplete="off"></form>
+  <div class="bh-end">
+    <a class="bh-ico" href="favourites.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span class="bh-badge bh-wish-badge" hidden>0</span></a>
+    <a class="bh-ico" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.4L22 8H5"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="bh-badge bh-cart-badge" hidden>0</span></a>
+    <a class="bh-ico" id="bh-acct" href="signin.html?next=profile.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+  </div>
+</header>
+<div class="bh-dbg" id="bh-dbg" hidden></div>
+<aside class="bh-drawer" id="bh-drawer" aria-hidden="true" aria-label="Menu">
+  <header><b>Menu</b><button type="button" id="bh-dclose" aria-label="Close menu">&times;</button></header>
+  <nav>
+    <a href="index.html">Home</a><a href="categories.html">Categories</a><a href="all_product.html?dept=men">Men</a><a href="sneakers.html">Sneakers</a>
+    <a href="all_product.html?dept=electronics">Electronics</a><a href="special-offer.html">Special Offers</a><a href="doomsday.html">Doomsday Vault</a>
+    <a href="orders.html">My Orders</a><a href="favourites.html">Favourites</a><a href="profile.html">Profile</a><a href="cart.html">Cart</a>
+  </nav>
+</aside>
+
+<!-- HERO BANNER -->
+
+<section class="hero">
+  <img
+    src="https://prod-img.thesouledstore.com/static/spiderVerse/doomsdayhpdesk_481276.jpg?w=1300&dpr=1"
+    alt="Avengers Doomsday campaign banner"
+  >
+</section>
+
+<!-- MAIN VAULT SECTION -->
+
+<main class="vault-area">
+
+  <img
+    class="promo-strip"
+    src="https://prod-img.thesouledstore.com/static/spiderVerse/stripdesk_cb4a1c.jpg?w=1242&dpr=1"
+    alt="100 plus drops across 4 phases, member exclusive giveaways and Doomsday superscreening"
+  >
+
+  <div class="doom-title-lockup">
+    <span class="doom-character-icon" role="img" aria-label="Doomsday helmet character icon">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 8 15v17c0 14 10 23 24 28 14-5 24-14 24-28V15L32 4Z" fill="#13251a" stroke="#8be77d" stroke-width="2.5"/><path d="m17 25 11-6 4 5 4-5 11 6-5 15-10 8-10-8-5-15Z" fill="#d8ff00" opacity=".92"/><path d="m22 29 8 2m12-2-8 2M28 40l4-3 4 3" fill="none" stroke="#07110b" stroke-width="3" stroke-linecap="round"/><path d="m8 15 8 4m40-4-8 4" stroke="#8be77d" stroke-width="2"/></svg>
+    </span>
+    <h1 class="vault-title">THE DOOMSDAY VAULT</h1>
+  </div>
+
+  <!-- CATEGORY TABS -->
+
+  <nav id="marvel-collection" class="category-tabs" aria-label="Product categories">
+
+    <button class="category-tab active" data-category="marvel">
+      MARVEL COLLECTION
+    </button>
+
+    
+
+  </nav>
+
+  <!-- PRODUCT CARDS -->
+
+  <section class="product-grid" id="productGrid">
+<!-- PRODUCT 1 -->
+
+    <article
+      class="product-card"
+      data-category="marvel topwear"
+      data-product-id="doomsday-tee-01"
+    >
+
+      <button
+        class="product-heart"
+        type="button"
+        aria-label="Add Doomsday T-shirt to wishlist"
+      >♡</button>
+
+      <div class="product-image-wrap">
+
+        <img
+          class="product-image"
+          src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1793632541_4022894.jpg?w=360&dpr=1"
+          alt="Doomsday graphic T-shirt"
+        >
+
+        <div class="image-fallback">
+          <strong>DOOMSDAY</strong>
+          <span>GRAPHIC T-SHIRT</span>
+        </div>
+
+      </div>
+
+      <div class="product-info">
+        <h2 class="product-name">Doomsday Graphic T-Shirt</h2>
+        <p class="product-price">₹399</p>
+      </div>
+
+    </article>
+
+    <!-- PRODUCT 2 -->
+
+    <article
+      class="product-card"
+      data-category="marvel topwear"
+      data-product-id="spider-man-tee-02"
+    >
+
+      <button
+        class="product-heart"
+        type="button"
+        aria-label="Add Spider-Man T-shirt to wishlist"
+      >♡</button>
+
+      <div class="product-image-wrap">
+
+        <img
+          class="product-image"
+          src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1785324307_2743949.jpg?w=360&dpr=1"
+          alt="Spider-Man graphic T-shirt"
+        >
+
+        <div class="image-fallback">
+          <strong>SPIDER-MAN</strong>
+          <span>GRAPHIC T-SHIRT</span>
+        </div>
+
+      </div>
+
+      <div class="product-info">
+        <h2 class="product-name">Spider-Man Graphic T-Shirt</h2>
+        <p class="product-price">₹1,699</p>
+      </div>
+
+    </article>
+
+    <!-- PRODUCT 3 -->
+
+    <article
+      class="product-card"
+      data-category="marvel topwear"
+      data-product-id="spider-man-oversized-03"
+    >
+
+      <button
+        class="product-heart"
+        type="button"
+        aria-label="Add oversized Spider-Man T-shirt to wishlist"
+      >♡</button>
+
+      <div class="product-image-wrap">
+
+        <img
+          class="product-image"
+          src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1793637316_3207172.jpg?w=480&dpr=1"
+          alt="Black Spider-Man graphic T-shirt"
+        >
+
+        <div class="image-fallback">
+          <strong>SPIDER-MAN</strong>
+          <span>OVERSIZED T-SHIRT</span>
+        </div>
+
+      </div>
+
+      <div class="product-info">
+        <h2 class="product-name">Spider-Man Oversized T-Shirt</h2>
+        <p class="product-price">₹499</p>
+      </div>
+
+    </article>
+
+    <!-- PRODUCT 4 -->
+
+    <article
+      class="product-card"
+      data-category="marvel topwear"
+      data-product-id="marvel-tee-04"
+    >
+
+      <button
+        class="product-heart"
+        type="button"
+        aria-label="Add Marvel T-shirt to wishlist"
+      >♡</button>
+
+      <div class="product-image-wrap">
+
+        <img
+          class="product-image"
+          src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1784783338_4976920.jpg?w=480&dpr=1"
+          alt="Blue Marvel graphic T-shirt"
+        >
+
+        <div class="image-fallback">
+          <strong>MARVEL</strong>
+          <span>GRAPHIC T-SHIRT</span>
+        </div>
+
+      </div>
+
+      <div class="product-info">
+        <h2 class="product-name">Marvel Graphic T-Shirt</h2>
+        <p class="product-price">₹499</p>
+      </div>
+
+    </article>
+
+    <!-- PRODUCT 5: DEADPOOL -->
+
+<article
+  class="product-card"
+  data-category="marvel topwear"
+  data-product-id="deadpool-double-trouble-05"
+>
+  <button
+    class="product-heart"
+    type="button"
+    aria-label="Add Deadpool hoodie to wishlist"
+  >♡</button>
+
+  <div class="product-image-wrap">
+    <img
+      class="product-image"
+      src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1763208690_9929940.jpg?w=480&dpr=1"
+      alt="Deadpool Double Trouble Hoodie"
+    >
+
+    <div class="image-fallback">
+      <strong>DEADPOOL</strong>
+      <span>DOUBLE TROUBLE</span>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h2 class="product-name">Deadpool: Double Trouble</h2>
+    <p class="product-price">₹2,299</p>
+  </div>
+</article>
+
+
+<!-- PRODUCT 6: SPIDER-MAN OSCORP SUIT -->
+
+<article
+  class="product-card"
+  data-category="marvel topwear"
+  data-product-id="spiderman-oscorp-suit-06"
+>
+  <button
+    class="product-heart"
+    type="button"
+    aria-label="Add Spider-Man Oscorp Suit to wishlist"
+  >♡</button>
+
+  <div class="product-image-wrap">
+    <img
+      class="product-image"
+      src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1751116998_8805341.jpg?w=480&dpr=1"
+      alt="Spider-Man Oscorp Suit"
+    >
+
+    <div class="image-fallback">
+      <strong>SPIDER-MAN</strong>
+      <span>OSCORP SUIT</span>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h2 class="product-name">Spider-Man: Oscorp Suit</h2>
+    <p class="product-price">₹1,399</p>
+  </div>
+</article>
+
+
+<!-- PRODUCT 7: DAREDEVIL -->
+
+<article
+  class="product-card"
+  data-category="marvel topwear"
+  data-product-id="daredevil-no-fear-07"
+>
+  <button
+    class="product-heart"
+    type="button"
+    aria-label="Add Daredevil T-shirt to wishlist"
+  >♡</button>
+
+  <div class="product-image-wrap">
+    <img
+      class="product-image"
+      src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1750077198_2588988.jpg?w=480&dpr=1"
+      alt="Daredevil No Fear T-shirt"
+    >
+
+    <div class="image-fallback">
+      <strong>DAREDEVIL</strong>
+      <span>NO FEAR</span>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h2 class="product-name">Daredevil: No Fear</h2>
+    <p class="product-price">₹1,399</p>
+  </div>
+</article>
+
+
+<!-- PRODUCT 8: BLACK PANTHER -->
+
+<article
+  class="product-card"
+  data-category="marvel topwear"
+  data-product-id="black-panther-power-08"
+>
+  <button
+    class="product-heart"
+    type="button"
+    aria-label="Add Black Panther T-shirt to wishlist"
+  >♡</button>
+
+  <div class="product-image-wrap">
+    <img
+      class="product-image"
+      src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1759730351_1337432.jpg?w=480&dpr=1"
+      alt="Black Panther Panther Power T-shirt"
+    >
+
+    <div class="image-fallback">
+      <strong>BLACK PANTHER</strong>
+      <span>PANTHER POWER</span>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <h2 class="product-name">Black Panther: Panther Power</h2>
+    <p class="product-price">₹949</p>
+  </div>
+</article>
+
+
+
+
+
+
+
+
+
+
+  </section>
+
+  <p id="emptyState" style="display:none;text-align:center;padding:40px 0;color:#666">No products found.</p>
+
+</main>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const tabs = [...document.querySelectorAll(".category-tab")];
+
+let cards = [...document.querySelectorAll(".product-card")];
+
+const searchInput = document.querySelector('#searchForm input');
+
+let activeCategory = "marvel";
+
+/* CATEGORY AND SEARCH FILTER */
+
+function filterProducts(){
+
+  const query = searchInput.value.trim().toLowerCase();
+
+  let visible = 0;
+
+  cards.forEach(card => {
+
+    const categoryMatch =
+      activeCategory === "marvel" ||
+      card.dataset.category.split(" ").includes(activeCategory);
+
+    const searchMatch =
+      !query ||
+      card.textContent.toLowerCase().includes(query);
+
+    card.hidden = !(categoryMatch && searchMatch);
+
+    if(!card.hidden) visible++;
+
+  });
+
+  const empty = document.getElementById("emptyState");
+  if (empty) empty.style.display = visible ? "none" : "block";
+
+}
+
+/* CATEGORY TAB CLICK */
+
+tabs.forEach(tab => {
+
+  tab.addEventListener("click", () => {
+
+    tabs.forEach(item => item.classList.remove("active"));
+
+    tab.classList.add("active");
+
+    activeCategory = tab.dataset.category;
+
+    filterProducts();
+
+  });
+
+});
+
+/* SEARCH */
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  filterProducts();
+
+});
+
+searchInput.addEventListener("input", filterProducts);
+
+// Cloudflare static build: collection products are the built-in cards on this page.
+
+const productGrid = document.getElementById("productGrid");
+
+// Restore saved heart states when the collection page opens.
+(function restoreDoomsdayHearts() {
+  const auth = window.StoreAuth;
+  let guest = [];
+  try { guest = JSON.parse(localStorage.getItem("wishlist") || "[]"); } catch (_) {}
+  const guestIds = new Set((Array.isArray(guest) ? guest : []).map(item => String(typeof item === "object" ? item.id : item)));
+  productGrid.querySelectorAll(".product-card").forEach(card => {
+    const id = String(card.dataset.productId || "");
+    const saved = (auth && auth.current() && auth.hasFav(id)) || guestIds.has(id);
+    const heart = card.querySelector(".product-heart");
+    if (heart) {
+      heart.textContent = saved ? "♥" : "♡";
+      heart.classList.toggle("is-favourite", saved);
+      heart.setAttribute("aria-label", saved ? "Remove from favourites" : "Add to favourites");
+    }
+  });
+})();
+productGrid.addEventListener("click", (event) => {
+  const heart = event.target.closest(".product-heart");
+
+  if (heart) {
+    event.stopPropagation();
+    const card = heart.closest(".product-card");
+    if (!card) return;
+    const id = String(card.dataset.productId || "");
+    const image = card.querySelector(".product-image") || card.querySelector("img");
+    const product = {
+      id,
+      name: card.dataset.name || card.querySelector(".product-name")?.textContent?.trim() || "Doomsday product",
+      price: Number(card.dataset.price || (card.querySelector(".product-price")?.textContent || "").replace(/[^0-9.]/g, "")) || 0,
+      category: card.dataset.category || "Doomsday",
+      image: image?.getAttribute("src") || "",
+      images: image?.getAttribute("src") ? [image.getAttribute("src")] : [],
+      sizes: ["S", "M", "L", "XL", "XXL"]
+    };
+    const auth = window.StoreAuth;
+    if (auth && auth.current()) {
+      const on = !auth.hasFav(id);
+      auth.setFav(id, on, product);
+      heart.textContent = on ? "♥" : "♡";
+      heart.classList.toggle("is-favourite", on);
+      heart.setAttribute("aria-label", on ? "Remove from favourites" : "Add to favourites");
+    } else {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem("wishlist") || "[]"); } catch (_) {}
+      if (!Array.isArray(list)) list = [];
+      const exists = list.some(item => String(typeof item === "object" ? item.id : item) === id);
+      list = list.filter(item => String(typeof item === "object" ? item.id : item) !== id);
+      if (!exists) list.push(product);
+      localStorage.setItem("wishlist", JSON.stringify(list));
+      heart.textContent = exists ? "♡" : "♥";
+      heart.classList.toggle("is-favourite", !exists);
+      heart.setAttribute("aria-label", exists ? "Add to favourites" : "Remove from favourites");
+      window.dispatchEvent(new Event("store:wishlist-updated"));
+    }
+    return;
+  }
+
+  const card = event.target.closest(".product-card");
+  if (!card) return;
+
+  const productId = card.dataset.productId;
+  if (!productId) return;
+
+  window.location.href =
+    "product.html?product=" + encodeURIComponent(productId);
+});
+
+
+
+
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.querySelector(".souled-main-nav");
+
+if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+        mainNav.classList.toggle("show");
+
+        const isOpen = mainNav.classList.contains("show");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close menu" : "Open menu"
+        );
+    });
+}
+
+
+</script>
+
+
+
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><h4>SHOPZAAR</h4><p>Discover the latest drops, collections and everyday favourites.</p><a href="index.html">Back to the main store</a></div>
+    <div><h4>Explore</h4><a href="all_product.html?trending=1">Trending</a><a href="special-offer.html">Special Offers</a><a href="all_product.html?dept=men">Men</a></div>
+    <div><h4>Account</h4><a href="profile.html">My Account</a><a href="orders.html">My Orders</a><a href="cart.html">Cart</a><a href="signin.html">Login / Sign up</a></div>
+  </div><p class="footer-copy">&copy; 2026 SHOPZAAR. All rights reserved.</p>
+</footer>
+
+
+
+</body>
+</html>

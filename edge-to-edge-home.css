@@ -1,0 +1,42 @@
+/*
+  SoulStore homepage edge-to-edge layout
+  Removes the outer white gutters shown in the supplied mobile reference.
+  Product cards remain in the existing two-column layout.
+*/
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    overflow-x: clip;
+  }
+
+  body .home-refresh {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+  }
+
+  body .home-refresh .home-hero,
+  body .home-refresh .home-sneaker-promo {
+    border-radius: 0 !important;
+  }
+
+  body #product-listing {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+  }
+
+  body #product-listing .product-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

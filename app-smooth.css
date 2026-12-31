@@ -1,0 +1,91 @@
+/* ===== App smoothness layer (loaded last on every page) =====
+   Mostly :where() so it adds feel without overriding any page's own design. Only transform/opacity are animated. */
+:root{--sm-ease:cubic-bezier(.22,.8,.25,1);--sm-spring:cubic-bezier(.34,1.56,.64,1);--sm-fast:.16s;--sm-med:.28s}
+
+/* page changes: cross-fade between pages (Chrome / WebView 126+), simple fade-in elsewhere */
+/* Cross-page view transition is off: Chrome logs an InvalidStateError when it gets aborted. */
+::view-transition-old(root){animation:sm-vt-out .14s ease both}
+::view-transition-new(root){animation:sm-vt-in .24s var(--sm-ease) both}
+@keyframes sm-vt-out{to{opacity:0}}
+@keyframes sm-vt-in{from{opacity:0}}
+html.sm-fade body{animation:sm-page .22s ease both}
+@keyframes sm-page{from{opacity:0}}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+
+/* instant taps (no double-tap-zoom delay) */
+:where(a,button,input,select,textarea,label,summary,[role=button],[tabindex]){touch-action:manipulation}
+
+/* buttons: smooth state changes + press feedback */
+:where(button,[role=button],a[class*="btn"],a[class*="button"],.btn){transition:transform var(--sm-fast) var(--sm-ease),background-color var(--sm-fast) ease,color var(--sm-fast) ease,border-color var(--sm-fast) ease,box-shadow var(--sm-fast) ease,opacity var(--sm-fast) ease}
+:where(button,[role=button],a[class*="btn"],a[class*="button"],.btn):not(:disabled):active{transform:scale(.96)}
+
+/* cards / tiles: press feedback */
+:where(.product-card,.topwear-card,.bottomwear-card,.explore-slide,.t2,.offer-card,.card,.u-tile,.pcard,.hero-slide){transition:transform var(--sm-fast) var(--sm-ease),box-shadow var(--sm-med) ease}
+:where(.product-card,.topwear-card,.bottomwear-card,.explore-slide,.t2,.offer-card,.card,.u-tile,.pcard):active{transform:scale(.985)}
+
+/* product images fade in as they load (no pop-in) */
+img.sm-img{opacity:0}
+img.sm-img.sm-loaded{opacity:1;transition:opacity .4s ease}
+
+/* heart pop + badge bump */
+.sm-pop{animation:sm-pop-k .4s var(--sm-spring)}
+.sm-bump{animation:sm-pop-k .4s var(--sm-spring)}
+@keyframes sm-pop-k{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* dialogs, modals, drawers, overlays */
+dialog[open]{animation:sm-sheet .28s var(--sm-ease)}
+dialog[open]::backdrop{animation:sm-fade .24s ease}
+:where(.modal:not([hidden]),.modal-overlay:not([hidden]),.bh-dbg:not([hidden])){animation:sm-fade .2s ease}
+:where(.modal-box){animation:sm-sheet .28s var(--sm-ease)}
+.ref-nav-drawer.open{animation:sm-drop .22s var(--sm-ease)}
+@keyframes sm-sheet{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes sm-fade{from{opacity:0}}
+@keyframes sm-drop{from{opacity:0;transform:translateY(-8px)}}
+body:has(dialog[open]),body:has(.modal:not([hidden])){overflow:hidden}
+:where(dialog,.modal-box,.la-sheet,.la-ph-scroll){overscroll-behavior:contain}
+
+/* product cards ease in when a page / list renders (first screenful gets a gentle stagger) */
+@media (prefers-reduced-motion:no-preference){
+  :where(.product-card,.topwear-card,.bottomwear-card,.offer-card,.card,.pcard){animation:sm-rise .42s var(--sm-ease) both}
+  :where(.product-card,.topwear-card,.bottomwear-card,.offer-card,.card,.pcard):nth-child(2){animation-delay:.04s}
+  :where(.product-card,.topwear-card,.bottomwear-card,.offer-card,.card,.pcard):nth-child(3){animation-delay:.08s}
+  :where(.product-card,.topwear-card,.bottomwear-card,.offer-card,.card,.pcard):nth-child(4){animation-delay:.12s}
+  :where(.product-card,.topwear-card,.bottomwear-card,.offer-card,.card,.pcard):nth-child(n+5){animation-delay:.16s}
+  /* the listing grid already fades as a whole when filters / sort change */
+  body.la-on #catalog-grid .product-card{animation:none}
+}
+@keyframes sm-rise{from{opacity:0;transform:translateY(14px)}}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+
+/* Popup messages (black toasts) are switched off across the app */
+html body [class*="toast"], html body #toast { display:none !important; }
+
+#detail-material[hidden], #detail-care[hidden], #detail-origin[hidden], h4[hidden] { display:none !important; }
+
+/* Product cards: tall photo, name with heart beside it, type, price */
+html body .pcard { border:0; border-radius:8px; box-shadow:0 1px 8px rgba(17,18,24,.10); }
+html body .pcard .pimg, html body .product-card .product-image, html body .product-card .product-image-wrap { aspect-ratio:3/4; height:auto; background:#f3f0f2; }
+html body .pcard .pimg img, html body .product-card .product-image img, html body .product-card .product-image-wrap img { width:100% !important; height:100% !important; padding:0; object-fit:cover !important; object-position:top center; }
+/* square or wide photos (phones, watches) are shown whole */
+html body img.fit-contain { object-fit:contain !important; object-position:center !important; background:#fff; padding:8px !important; box-sizing:border-box; }
+html body .pcard .pinfo { padding:11px 10px 14px; }
+html body .pcard h3 { display:block; margin:0; padding-right:30px; font-size:14.5px; font-weight:600; color:#3d3f4a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html body .pcard .kind { margin:3px 0 0; font-size:13px; color:#8b8e9c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html body .pcard .price { margin-top:8px; }
+html body .pcard .price b { font-size:17px; }
+/* the heart sits level with the name, just under the 3:4 photo */
+html body .pcard { container-type:inline-size; }
+html body .pcard .heart { top:calc(133.34cqw + 7px); right:6px; width:28px; height:28px; box-shadow:none; background:transparent; }
+html body .pcard .heart svg { width:21px; height:21px; }
+html body #product-grid.home-feed, html body .wl-grid { gap:10px; }
+
+/* as in the reference card: no discount badge or struck-out price */
+html body .pcard .off, html body .pcard .price s { display:none; }

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(!("PageRevealEvent" in window))document.documentElement.className+=" sm-fade"</script>
+<script src="api-cache.js?v=1"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Categories | ShopZaar</title>
+<link rel="icon" type="image/png" href="images/products/favicon.png">
+<link rel="apple-touch-icon" href="images/products/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261111b">
+<link rel="stylesheet" href="categories.css?v=4">
+<script src="categories.js?v=2" defer></script>
+<link rel="stylesheet" href="footer-bottom-fix.css">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if(location.protocol!=="file:"){var m=document.createElement("link");m.rel="manifest";m.href="manifest.webmanifest";document.head.appendChild(m)}</script>
+<link rel="stylesheet" href="app-header.css?v=3">
+<script src="app-header.js?v=2" defer></script>
+<link rel="stylesheet" href="mobile-app.css?v=20261230a">
+<script src="mobile-app.js?v=20261230i" defer></script>
+<link rel="stylesheet" href="app-smooth.css?v=20270101f">
+<script src="app-smooth.js?v=20270101e" defer></script>
+</head>
+<body class="berry cat-body">
+
+<header class="bh">
+  <button type="button" class="bh-menu" id="bh-menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="bh-logo" href="index.html" aria-label="ShopZaar home"><svg class="bh-ghost" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="sz-bh-ghost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".55" stop-color="#e0245e"/><stop offset="1" stop-color="#8e1565"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#sz-bh-ghost)"/><path d="M24 24v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M17 22h30l3 26a5 5 0 0 1-5 6H19a5 5 0 0 1-5-6z" fill="#fff"/><path d="M25 30h14L25 45h14" fill="none" stroke="url(#sz-bh-ghost)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bh-logo-t"><b>Shop<span style="color:#e0245e">Zaar</span></b><i></i></span></a>
+  <form class="bh-search" id="searchForm" role="search" data-default="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"></circle><path d="m16 16 5 5"></path></svg><input id="search-input" type="search" placeholder="Search products, brands..." aria-label="Search products" enterkeyhint="search" autocomplete="off"></form>
+  <div class="bh-end">
+    <a class="bh-ico" href="favourites.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span class="bh-badge bh-wish-badge" hidden>0</span></a>
+    <a class="bh-ico" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.4L22 8H5"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="bh-badge bh-cart-badge" hidden>0</span></a>
+    <a class="bh-ico" id="bh-acct" href="signin.html?next=profile.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+  </div>
+</header>
+<div class="bh-dbg" id="bh-dbg" hidden></div>
+<aside class="bh-drawer" id="bh-drawer" aria-hidden="true" aria-label="Menu">
+  <header><b>Menu</b><button type="button" id="bh-dclose" aria-label="Close menu">&times;</button></header>
+  <nav>
+    <a href="index.html">Home</a><a href="categories.html">Categories</a><a href="all_product.html?dept=men">Men</a><a href="sneakers.html">Sneakers</a>
+    <a href="all_product.html?category=mobiles">Mobiles</a><a href="all_product.html?category=watches">Watches</a><a href="all_product.html?category=smartwatches">Smart Watch</a><a href="special-offer.html">Special Offers</a><a href="doomsday.html">Doomsday Vault</a>
+    <a href="orders.html">My Orders</a><a href="favourites.html">Favourites</a><a href="profile.html">Profile</a><a href="cart.html">Cart</a>
+  </nav>
+</aside>
+
+<main class="cat">
+
+  <section class="hero" aria-label="Featured collections">
+    <div class="hero-track" id="hero-track">
+      <a class="hero-slide s-special" href="special-offer.html"><span class="hero-copy"><small>Explore Special Offers</small><h2>New<br>Season</h2><span class="hero-btn">Shop Now <svg class="cc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="hero-swoosh" aria-hidden="true"></span><img src="images/categories/hero-special.webp" alt="" width="363" height="285"></a>
+      <a class="hero-slide s-sneakers" href="sneakers.html"><span class="hero-copy"><small>Sneakers</small><h2>Step<br>Up</h2><p>Trendy, Casual &amp; Sports</p><span class="hero-btn">Shop Now <svg class="cc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><img src="images/categories/card-sneakers.webp" alt="" width="216" height="141"></a>
+    </div>
+    <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Choose slide"></div>
+  </section>
+
+  <h2 class="sec-h"><i></i><span>Topwear</span><i></i></h2>
+  <div class="t2-grid">
+    <a class="t2" href="all_product.html?dept=men&category=winterwear"><img src="images/categories/t2-winterwear.webp" alt="" loading="lazy"><span>Winterwear</span></a><a class="t2" href="all_product.html?dept=men&category=all-topwear"><img src="images/categories/t2-alltop.webp" alt="" loading="lazy"><span>All Topwear</span></a><a class="t2" href="all_product.html?dept=men&category=tshirts"><img src="images/categories/t2-tshirts.webp" alt="" loading="lazy"><span>T-Shirts</span></a><a class="t2" href="all_product.html?dept=men&category=shirts"><img src="images/categories/t2-shirts.webp" alt="" loading="lazy"><span>Shirts</span></a><a class="t2" href="all_product.html?dept=men&category=polos"><img src="images/categories/t2-polos.webp" alt="" loading="lazy"><span>Polos</span></a><a class="t2" href="all_product.html?dept=men&category=linen"><img src="images/categories/t2-linen.webp" alt="" loading="lazy"><span>Linen</span></a>
+  </div>
+
+  <h2 class="sec-h"><i></i><span>Bottomwear</span><i></i></h2>
+  <div class="t2-grid">
+    <a class="t2" href="all_product.html?dept=men&category=all-bottomwear"><img src="images/categories/t2-allbottom.webp" alt="" loading="lazy"><span>All Bottomwear</span></a><a class="t2" href="all_product.html?dept=men&category=jeans"><img src="images/categories/t2-jeans.webp" alt="" loading="lazy"><span>Jeans</span></a><a class="t2" href="all_product.html?dept=men&category=pants"><img src="images/categories/t2-pants.webp" alt="" loading="lazy"><span>Pants</span></a><a class="t2" href="all_product.html?dept=men&category=joggers"><img src="images/categories/t2-joggers.webp" alt="" loading="lazy"><span>Joggers</span></a><a class="t2" href="all_product.html?dept=men&category=shorts"><img src="images/categories/t2-shorts.webp" alt="" loading="lazy"><span>Shorts</span></a><a class="t2" href="all_product.html?dept=men&search=track%20pants"><img src="images/categories/t2-track.webp" alt="" loading="lazy"><span>Track Pants</span></a>
+  </div>
+
+  <h2 class="sec-h"><i></i><span>Gadgets</span><i></i></h2>
+  <div class="t2-grid t2-gadgets">
+    <a class="t2 t2-g" href="all_product.html?category=mobiles"><span class="t2-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 9h6"/><circle cx="24" cy="38" r="1.4" fill="currentColor" stroke="none"/></svg></span><span>Mobiles</span></a><a class="t2 t2-g" href="all_product.html?category=watches"><span class="t2-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="10"/><path d="M24 18v6l4 3"/><path d="M19 14l1.5-8h7L29 14M19 34l1.5 8h7L29 34"/></svg></span><span>Watches</span></a><a class="t2 t2-g" href="all_product.html?category=smartwatches"><span class="t2-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="13" width="20" height="22" rx="6"/><path d="M19 13l1.5-7h7L29 13M19 35l1.5 7h7L29 35"/><path d="M24 20v5h4"/><circle cx="31" cy="30" r=".1"/></svg></span><span>Smart Watch</span></a>  </div>
+
+  <h2 class="sec-h"><i></i><span>More to explore</span><i></i></h2>
+  <div class="t2-grid t2-more">
+    <a class="t2" href="sneakers.html"><img src="images/categories/card-sneakers.webp" alt="" loading="lazy"><span>Sneakers</span></a><a class="t2 t2-g t2-perfume" href="all_product.html?category=perfume"><span class="t2-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 7h10v7l4 4v23H15V18l4-4V7Z"/><path d="M19 14h10M20 25h8M22 7V4h4v3"/><path d="M15 20h18"/></svg></span><span>Perfume</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><h4>THE STORE</h4><p>Fashion, footwear and gadgets in one place.</p></div>
+    <div><h4>Shop</h4><a href="all_product.html?dept=men">Men</a><a href="all_product.html?dept=shoes">Shoes</a><a href="all_product.html?category=perfume">Perfume</a></div>
+    <div><h4>My Account</h4><a href="profile.html">Profile</a><a href="orders.html">My Orders</a><a href="favourites.html">Favourites</a><a href="cart.html">Cart</a><a href="signin.html">Login / Sign up</a></div>
+  </div>
+  <p class="footer-copy">&copy; 2026 THE STORE. All rights reserved.</p>
+</footer>
+</body>
+</html>

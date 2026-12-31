@@ -1,0 +1,78 @@
+/* Shared app header used on EVERY page: menu | search | bell (logo + wishlist/cart/account icons on wider screens).
+   On phones the tab bar (mobile-app.css) already holds Wishlist / Cart / Profile, so they are not repeated here. */
+:root { --berry: #c22667; --berry-2: #c22667; }
+body.berry { --ink: #14141a; --muted: #6b6e7d; --line: #ececf0; --berry-soft: #fbe9f0; --app-red: #c22667;
+  background: #fff; color: var(--ink); font-family: Inter, system-ui, Arial, sans-serif; }
+body.berry [hidden] { display: none !important; }
+body.berry .bh-ic { width: 24px; height: 24px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.bh, .bh *, .bh-drawer, .bh-drawer * { box-sizing: border-box; }
+.bh {
+  position: sticky; top: 0; z-index: 10000; display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  background: #fff; box-shadow: 0 2px 12px rgba(17, 18, 24, .07); font-family: Inter, system-ui, Arial, sans-serif; color: #14141a;
+}
+.bh svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bh-menu { flex: 0 0 auto; width: 38px; height: 40px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 6px; border: 0; background: none; cursor: pointer; }
+.bh-menu span { display: block; height: 2.5px; border-radius: 2px; background: #14141a; }
+.bh-menu span:nth-child(2) { width: 72%; }
+
+.bh-logo { display: none; flex: 0 0 auto; align-items: center; gap: 6px; color: #14141a; text-decoration: none; }
+.bh-ghost { width: 30px; height: auto; fill: none; stroke: #14141a; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.bh-ghost circle { fill: #14141a; stroke: none; }
+.bh-logo-t { display: flex; flex-direction: column; line-height: 1; padding-bottom: 7px; position: relative; }
+.bh-logo-t small { font-size: 11.5px; font-weight: 700; margin-left: 2px; }
+.bh-logo-t b { font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin-top: 1px; white-space: nowrap; }
+.bh-logo-t i { position: absolute; left: 0; right: 4px; bottom: 0; height: 7px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6C25 1.5 60 1 98 5' fill='none' stroke='%2386033f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
+
+.bh-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 999px; background: #efeef3; color: #14141a; margin: 0; }
+.bh-search svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.bh-search input { flex: 1; width: 100%; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; padding: 0; color: #14141a; font: 400 15px Inter, system-ui, Arial, sans-serif; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.bh-search input::placeholder { color: #5d6070; opacity: 1; }
+.bh-search input::-webkit-search-cancel-button { display: none; }
+.bh-search:focus-within { background: #fff; box-shadow: 0 0 0 2px rgba(194, 38, 103, .3); }
+
+.bh-end { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; }
+.bh-ico, .bh-bell { position: relative; width: 40px; height: 40px; display: none; place-items: center; border: 0; border-radius: 50%; background: none; color: #14141a; text-decoration: none; cursor: pointer; }
+.bh-bell { display: grid; }
+.bh-ico:active, .bh-bell:active { background: #f1f1f4; }
+.bh-ico svg, .bh-bell svg { width: 24px; height: 24px; }
+.bh-badge { position: absolute; top: 1px; right: -1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #c22667; color: #fff; font: 700 10px/17px Arial, sans-serif; text-align: center; }
+.bh-badge[hidden] { display: none; }
+.bh-dot { position: absolute; top: 7px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #b3135f; border: 2px solid #fff; box-sizing: content-box; }
+.bh-pop { position: absolute; right: 12px; top: calc(100% + 6px); width: min(300px, calc(100vw - 24px)); padding: 16px 18px; border-radius: 16px; background: #fff; box-shadow: 0 12px 34px rgba(17, 18, 24, .18); border: 1px solid #ececf0; }
+.bh-pop[hidden] { display: none; }
+.bh-pop b { display: block; font-size: 15px; margin-bottom: 4px; }
+.bh-pop p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #6b6e7d; }
+
+/* menu drawer */
+.bh-dbg { position: fixed; inset: 0; z-index: 10600; background: rgba(17, 18, 24, .5); opacity: 0; transition: opacity .2s; }
+.bh-dbg[hidden] { display: none; }
+.bh-dbg.open { opacity: 1; }
+.bh-drawer {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 10700; width: min(86vw, 320px); overflow: auto; background: #fff; padding: 16px 0 24px; font-family: Inter, system-ui, Arial, sans-serif;
+  transform: translateX(-102%); transition: transform .25s ease; box-shadow: 8px 0 30px rgba(17, 18, 24, .18); visibility: hidden;
+}
+.bh-drawer.open { transform: none; visibility: visible; }
+.bh-drawer > header { display: flex; justify-content: space-between; align-items: center; padding: 6px 20px 14px; border-bottom: 1px solid #ececf0; }
+.bh-drawer > header b { font-size: 18px; font-weight: 800; color: #14141a; }
+.bh-drawer > header button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f1f1f4; font-size: 22px; line-height: 1; cursor: pointer; color: #14141a; }
+.bh-drawer nav a { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid #f3f3f6; color: #14141a; text-decoration: none; font-size: 15.5px; font-weight: 600; }
+.bh-drawer nav a:active { background: #fafafc; }
+.bh-drawer nav a::after { content: "\203A"; color: #aaadba; font-size: 20px; }
+
+/* tablets / desktop: show logo and the icons that the phone tab bar normally holds */
+@media (min-width: 651px) {
+  .bh { gap: 14px; padding-left: 20px; padding-right: 20px; }
+  .bh-logo { display: flex; }
+  .bh-ico { display: grid; }
+  .bh-search { max-width: 640px; margin: 0 auto; }
+}
+@media (min-width: 900px) {
+  .bh { padding-left: 32px; padding-right: 32px; gap: 22px; }
+  .bh-logo-t b { font-size: 21px; }
+}
+
+/* Wishlist heart replaces the notification bell: visible on phones too. */
+.bh-ico[aria-label="Wishlist"] { display: grid; }
+.bh-bell, .bh-pop { display: none !important; }

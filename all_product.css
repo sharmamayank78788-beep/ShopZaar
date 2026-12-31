@@ -1,0 +1,116 @@
+/* ===== All products page (header, drawer, cards come from style.css) ===== */
+
+.product-store-logo { flex: 1; text-align: center; font-weight: 800; font-size: 26px; letter-spacing: 6px; }
+
+.cart-link { position: relative; }
+.cart-count {
+    position: absolute; top: -8px; right: -10px;
+    background: #e53935; color: #fff; font-size: 10px; font-weight: 700;
+    min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+    display: grid; place-items: center;
+}
+
+.catalog-page { max-width: 1280px; margin: 0 auto; padding: 0 24px 60px; }
+.breadcrumb { display: flex; gap: 14px; padding: 22px 0 10px; font-size: 14px; color: #444; flex-wrap: wrap; }
+.catalog-page h1 { margin: 6px 0 6px; font-size: 30px; font-weight: 800; }
+.catalog-summary { margin: 0 0 20px; color: #666; font-size: 14px; }
+.catalog-summary a { color: #0b7a8a; font-weight: 600; text-decoration: underline; margin-left: 8px; }
+
+.catalog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.catalog-toolbar .product-filters { justify-content: flex-start; margin: 0; }
+.sort-box { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+.sort-box select { padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; font: inherit; font-weight: 400; background: #fff; }
+
+/* cards are links on this page */
+a.product-card { display: block; color: inherit; }
+
+.catalog-empty { text-align: center; padding: 60px 0; color: #555; }
+.empty-btn { display: inline-block; margin-top: 8px; padding: 12px 22px; background: #111; color: #fff; font-weight: 600; border-radius: 3px; }
+
+@media (max-width: 800px) {
+    .product-store-logo { font-size: 18px; letter-spacing: 3px; text-align: left; }
+    .catalog-page { padding: 0 16px 40px; }
+    .catalog-page h1 { font-size: 24px; }
+}
+
+.dept-chips { justify-content: flex-start; margin: 0 0 12px; }
+
+.empty-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 6px; }
+.empty-links a { padding: 8px 18px; border: 1px solid #ccc; border-radius: 999px; font-weight: 600; font-size: 13px; }
+.empty-links a:hover { background: #111; color: #fff; border-color: #111; }
+
+/* ===== Colour variants on catalogue cards ===== */
+.card-colours { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.card-colours img {
+    width: 22px; height: 28px; object-fit: cover; border: 1px solid #ddd; border-radius: 3px; background: #fff;
+}
+.card-colours span { font-size: 11px; color: #666; margin-left: 4px; white-space: nowrap; }
+
+/* Electronics (phones, cameras, speakers): show the WHOLE product photo, never cropped */
+.product-card.is-electronics .product-image { background: #fff; border: 1px solid #ececf0; border-radius: 10px; }
+.product-card.is-electronics .product-image img { object-fit: contain; padding: 10px; box-sizing: border-box; background: #fff; }
+
+/* Progressive catalogue loading */
+.load-more-products {
+  display: block;
+  margin: 28px auto 40px;
+  padding: 12px 28px;
+  border: 1px solid #222;
+  border-radius: 24px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  cursor: pointer;
+}
+.load-more-products:hover { background: #f5f5f5; }
+
+
+/* Quick category filters: placed between the app navbar and the first product row. */
+.quick-category-strip { display: none; }
+@media (max-width: 650px) {
+  .quick-category-strip {
+    display: block;
+    position: relative;
+    z-index: 5;
+    background: #fff;
+    padding: 10px 0 12px;
+    margin: 0 0 10px;
+    border-bottom: 1px solid #eeeeef;
+  }
+  .quick-category-heading {
+    padding: 0 14px 8px;
+    color: #292a30;
+    font: 600 12px/1.2 Inter, system-ui, sans-serif;
+  }
+  .quick-category-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 14px 3px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  .quick-category-list::-webkit-scrollbar { display: none; }
+  .quick-category-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid #d8d9de;
+    border-radius: 10px;
+    background: #fff;
+    color: #24252b;
+    text-decoration: none;
+    font: 500 12px/1 Inter, system-ui, sans-serif;
+  }
+  .quick-category-chip.is-active {
+    border-color: #25262c;
+    background: #25262c;
+    color: #fff;
+  }
+  body.la-on .catalog-page { padding-top: 0 !important; }
+}
